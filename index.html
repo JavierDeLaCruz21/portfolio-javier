@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portafolio de Javier Nicolás Sánchez De La Cruz — Desarrollador Frontend Fullstack y Soporte TI."
+    />
+    <meta name="author" content="Javier Nicolás Sánchez De La Cruz" />
+    <meta name="theme-color" content="#0B1622" />
+    <link rel="canonical" href="https://portfolio-javier-lac.vercel.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Javier Sánchez | Desarrollador Frontend Fullstack &amp; Soporte TI</title>
+
+    <!-- Vista previa al compartir en WhatsApp, LinkedIn, X, etc. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_DO" />
+    <meta property="og:site_name" content="Javier Sánchez | Portafolio" />
+    <meta property="og:title" content="Javier Sánchez | Desarrollador Frontend Fullstack &amp; Soporte TI" />
+    <meta
+      property="og:description"
+      content="Portafolio de Javier Nicolás Sánchez De La Cruz — Desarrollador Frontend Fullstack y Soporte TI. Proyectos, experiencia y contacto."
+    />
+    <meta property="og:url" content="https://portfolio-javier-lac.vercel.app/" />
+    <meta property="og:image" content="https://portfolio-javier-lac.vercel.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Portada del portafolio de Javier Sánchez con su fotografía y el título Desarrollador Frontend Fullstack &amp; Soporte TI"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Javier Sánchez | Desarrollador Frontend Fullstack &amp; Soporte TI" />
+    <meta
+      name="twitter:description"
+      content="Portafolio de Javier Nicolás Sánchez De La Cruz — Desarrollador Frontend Fullstack y Soporte TI."
+    />
+    <meta name="twitter:image" content="https://portfolio-javier-lac.vercel.app/og-image.jpg" />
+    <script>
+      // Aplica el tema guardado antes del primer render para evitar parpadeos.
+      (function () {
+        try {
+          if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (error) {
+          // Si localStorage no está disponible, se mantiene el tema oscuro por defecto.
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

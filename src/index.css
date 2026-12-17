@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color-scheme: light;
+  }
+
+  html.dark {
+    background-color: #0b1622;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-white font-sans text-slate-900 antialiased dark:bg-night dark:text-ink;
+  }
+
+  ::selection {
+    @apply bg-accent/30 text-inherit;
+  }
+
+  /* Anillo de foco accesible y coherente con el acento del sitio. */
+  :where(a, button, [role='button'], summary):focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-white dark:ring-offset-night;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto max-w-5xl px-5 sm:px-8;
+  }
+
+  .section {
+    @apply py-20 sm:py-24;
+  }
+
+  .chip {
+    @apply inline-flex rounded-full border px-3 py-1 text-xs font-medium;
+  }
+}
+
+/* Respeta la preferencia de reducir movimiento. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

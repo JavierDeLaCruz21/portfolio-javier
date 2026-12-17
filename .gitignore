@@ -1,0 +1,24 @@
+# Dependencias y compilados
+node_modules
+dist
+dist-ssr
+
+# Archivos locales y de entorno
+*.local
+.env
+.env.*
+
+# Editores y sistema operativo
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+
+# Registros
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+.vercel
