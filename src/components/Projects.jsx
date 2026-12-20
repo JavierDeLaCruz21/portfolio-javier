@@ -11,56 +11,116 @@ const TECHNOLOGIES = Array.from(new Set(projects.flatMap((project) => project.te
 const FILTERS = [ALL_TECH, ...TECHNOLOGIES];
 
 /**
- * Imagen del proyecto con fallback visual (degradado + icono + rejilla)
- * en caso de que la URL falle o no esté disponible.
+ * Galería del proyecto: imagen principal con fallback visual (degradado + icono + rejilla)
+ * y miniaturas para cambiar de captura.
  */
 function ProjectMedia({ project }) {
-  const [imageFailed, setImageFailed] = useState(false);
+  const images =
+    project.gallery?.length > 0
+      ? project.gallery
+      : [{ src: project.image, alt: `Vista previa de ${project.title}` }];
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [failedImages, setFailedImages] = useState({});
+
+  const activeImage = images[activeIndex] ?? images[0];
+  const activeFailed = Boolean(failedImages[activeImage.src]);
+
+  const markFailed = (src) => {
+    setFailedImages((previous) => ({ ...previous, [src]: true }));
+  };
 
   return (
-    <div className="relative aspect-video overflow-hidden bg-slate-100 dark:bg-night-soft">
-      {imageFailed ? (
-        <div
-          role="img"
-          aria-label={`Vista previa no disponible de ${project.title}`}
-          className="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-sky-100 via-slate-100 to-cyan-100 transition-transform duration-500 ease-out group-hover:scale-105 dark:from-night-card dark:via-night-soft dark:to-accent/20"
-        >
-          {/* Rejilla decorativa del fallback */}
+    <div className="overflow-hidden bg-slate-100 dark:bg-night-soft">
+      <div className="relative aspect-video overflow-hidden">
+        {activeFailed ? (
           <div
-            aria-hidden="true"
-            className="absolute inset-0 opacity-50"
-            style={{
-              backgroundImage:
-                'linear-gradient(to right, rgba(56, 189, 248, 0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(56, 189, 248, 0.2) 1px, transparent 1px)',
-              backgroundSize: '22px 22px',
-            }}
-          />
+            role="img"
+            aria-label={`Vista previa no disponible de ${project.title}`}
+            className="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-sky-100 via-slate-100 to-cyan-100 transition-transform duration-500 ease-out group-hover:scale-105 dark:from-night-card dark:via-night-soft dark:to-accent/20"
+          >
+            {/* Rejilla decorativa del fallback */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 opacity-50"
+              style={{
+                backgroundImage:
+                  'linear-gradient(to right, rgba(56, 189, 248, 0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(56, 189, 248, 0.2) 1px, transparent 1px)',
+                backgroundSize: '22px 22px',
+              }}
+            />
 
-          <div className="relative flex flex-col items-center gap-2.5 px-4 text-center">
-            <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-accent/30 bg-white/75 text-sky-700 shadow-lg shadow-accent/10 dark:bg-night/50 dark:text-accent">
-              <Code2 size={24} strokeWidth={1.8} aria-hidden="true" />
-            </span>
-            <span className="line-clamp-2 max-w-[220px] font-mono text-[11px] font-medium text-slate-600 dark:text-ink-muted">
-              {project.title}
-            </span>
+            <div className="relative flex flex-col items-center gap-2.5 px-4 text-center">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-accent/30 bg-white/75 text-sky-700 shadow-lg shadow-accent/10 dark:bg-night/50 dark:text-accent">
+                <Code2 size={24} strokeWidth={1.8} aria-hidden="true" />
+              </span>
+              <span className="line-clamp-2 max-w-[220px] font-mono text-[11px] font-medium text-slate-600 dark:text-ink-muted">
+                {project.title}
+              </span>
+            </div>
           </div>
-        </div>
-      ) : (
-        <img
-          src={project.image}
-          alt={`Vista previa de ${project.title}`}
-          loading="lazy"
-          decoding="async"
-          onError={() => setImageFailed(true)}
-          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-        />
-      )}
+        ) : (
+          <img
+            key={activeImage.src}
+            src={activeImage.src}
+            alt={activeImage.alt}
+            loading="lazy"
+            decoding="async"
+            onError={() => markFailed(activeImage.src)}
+            className={`h-full w-full object-cover ${
+              activeImage.position ?? 'object-center'
+            } transition-transform duration-500 ease-out group-hover:scale-105`}
+          />
+        )}
 
-      {/* Degradado inferior para integrar la imagen con la tarjeta */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/45 via-transparent to-transparent opacity-70"
-      />
+        {/* Degradado inferior para integrar la imagen con la tarjeta */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/45 via-transparent to-transparent opacity-70"
+        />
+      </div>
+
+      {images.length > 1 && (
+        <div
+          role="group"
+          aria-label={`Capturas de ${project.title}`}
+          className="flex gap-2 border-t border-slate-200/80 bg-white/95 p-2.5 dark:border-night-line/70 dark:bg-night/95"
+        >
+          {images.map((image, index) => {
+            const isActive = index === activeIndex;
+
+            return (
+              <button
+                key={image.src}
+                type="button"
+                onClick={() => setActiveIndex(index)}
+                aria-label={`Ver captura ${index + 1} de ${images.length}: ${image.alt}`}
+                aria-pressed={isActive}
+                className={`relative aspect-video flex-1 cursor-pointer overflow-hidden rounded-md border-2 transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-night ${
+                  isActive
+                    ? 'border-accent shadow-sm shadow-accent/30'
+                    : 'border-transparent opacity-60 hover:opacity-100'
+                }`}
+              >
+                {failedImages[image.src] ? (
+                  <span className="flex h-full w-full items-center justify-center bg-slate-200 text-slate-500 dark:bg-night-soft dark:text-ink-muted">
+                    <Code2 size={14} aria-hidden="true" />
+                  </span>
+                ) : (
+                  <img
+                    src={image.src}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    onError={() => markFailed(image.src)}
+                    className={`h-full w-full object-cover ${image.position ?? 'object-center'}`}
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
