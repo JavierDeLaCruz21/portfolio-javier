@@ -31,8 +31,8 @@ function ProjectMedia({ project }) {
   };
 
   return (
-    <div className="overflow-hidden bg-slate-100 dark:bg-night-soft">
-      <div className="relative aspect-video overflow-hidden">
+    <div className="overflow-hidden bg-[#050c16]">
+      <div className="relative aspect-[2/1] overflow-hidden bg-[#050c16]">
         {activeFailed ? (
           <div
             role="img"
@@ -67,16 +67,14 @@ function ProjectMedia({ project }) {
             loading="lazy"
             decoding="async"
             onError={() => markFailed(activeImage.src)}
-            className={`h-full w-full object-cover ${
-              activeImage.position ?? 'object-center'
-            } transition-transform duration-500 ease-out group-hover:scale-105`}
+            className="h-full w-full object-contain object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
         )}
 
         {/* Degradado inferior para integrar la imagen con la tarjeta */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/45 via-transparent to-transparent opacity-70"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/30 via-transparent to-transparent opacity-70"
         />
       </div>
 
@@ -113,7 +111,9 @@ function ProjectMedia({ project }) {
                     loading="lazy"
                     decoding="async"
                     onError={() => markFailed(image.src)}
-                    className={`h-full w-full object-cover ${image.position ?? 'object-center'}`}
+                    className={`h-full w-full object-cover ${
+                      image.thumbPosition ?? 'object-center'
+                    }`}
                   />
                 )}
               </button>
@@ -179,7 +179,7 @@ export default function Projects() {
           <div
             className={
               filteredProjects.length === 1
-                ? 'mx-auto mt-8 grid max-w-2xl gap-6'
+                ? 'mx-auto mt-8 grid max-w-4xl gap-6'
                 : 'mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3'
             }
           >

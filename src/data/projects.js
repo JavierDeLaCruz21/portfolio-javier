@@ -11,22 +11,22 @@ export const projects = [
       {
         src: "/proyecto-javixh-accesoryrd.jpg",
         alt: "Catálogo de productos de Javixh AccesoryRD",
-        position: "object-center",
+        thumbPosition: "object-center",
       },
       {
         src: "/proyectos/javixh-carrito.jpg",
         alt: "Carrito de compras con productos y total en Javixh AccesoryRD",
-        position: "object-right",
+        thumbPosition: "object-right",
       },
       {
         src: "/proyectos/javixh-checkout.jpg",
         alt: "Resumen del pedido y selección de banco para el pago en Javixh AccesoryRD",
-        position: "object-center",
+        thumbPosition: "object-center",
       },
       {
         src: "/proyectos/javixh-pedidos.jpg",
         alt: "Panel de cliente con el historial de pedidos en Javixh AccesoryRD",
-        position: "object-left",
+        thumbPosition: "object-left",
       },
     ],
     tech: ["JavaScript", "PHP", "HTML", "CSS", "MySQL"],
