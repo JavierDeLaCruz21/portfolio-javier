@@ -4,7 +4,7 @@
 export const profile = {
   name: "Javier Nicolás Sánchez De La Cruz",
   shortName: "Javier Sánchez",
-  role: "Desarrollador Frontend Fullstack y Soporte TI",
+  role: "Desarrollador FullStack y Soporte TI",
   subtitle: "Estudiante de Licenciatura en Informática (UASD)",
   location: "Las Flores, Cristo Rey, Distrito Nacional, RD",
   email: "javiersanchezdelacruz21@gmail.com",

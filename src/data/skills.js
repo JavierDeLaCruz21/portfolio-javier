@@ -4,7 +4,7 @@ export const skillGroups = [
     title: "Desarrollo",
     icon: "code",
     items: [
-      "Frontend Fullstack (Avanzado)",
+      "Desarrollo FullStack (Avanzado)",
       "Python (Básico)",
       "HTML",
       "CSS",
